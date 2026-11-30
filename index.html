@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>me too Organization Network (mockup)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{--bg:#fff;--fg:#1F1A33;--mut:#6B6277;--ac:#812E70;--on:#fff;--pk:#E47EC9;--tint:#FBE4F6;--gr:#F5F1F7;--ln:#E4DAE8;--or:#E97132;--cd:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121D;--fg:#F1E9F5;--mut:#B4A8BF;--ac:#E08CCF;--on:#17121D;--tint:#3A2040;--gr:#221A2B;--ln:#3A2D44;--cd:#1E1726;color-scheme:dark}}
@@ -42,12 +43,15 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln)}
 th{color:var(--ac)}
 tr.r{cursor:pointer}tr.r:hover{background:var(--tint)}
-.map{background:var(--gr);border-radius:12px;width:100%;height:auto;margin-bottom:10px;display:block}
-.dot{fill:var(--ac);fill-opacity:.65;stroke:var(--bg);stroke-width:1.5;cursor:pointer}.dot.on{fill:var(--or);fill-opacity:.9}.dot.svc{fill:var(--or);fill-opacity:.75}
+#mapel{background:var(--gr);border-radius:12px;width:100%;height:min(420px,55vh);margin-bottom:10px;z-index:1}
+.leaflet-container{font:inherit;background:var(--gr)}
+.pin{background:var(--ac);border:2px solid var(--bg);border-radius:50%;opacity:.85;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pin.on{background:var(--or);opacity:1}
+.pin.svc{background:var(--or)}
 .cov td.c{text-align:center;cursor:pointer;font-weight:600;border:2px solid var(--bg)}
 .c0{color:var(--or);border:2px dashed var(--or)!important}
 .c1{background:var(--tint)}.c2{background:rgba(228,126,201,.5)}.c3{background:rgba(228,126,201,.9);color:#1F1A33}
-#dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cd);border-left:3px solid var(--pk);padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 20px;overflow:auto;transform:translateX(105%);transition:transform .2s;z-index:20;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cd);border-left:3px solid var(--pk);padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 20px;overflow:auto;transform:translateX(105%);transition:transform .2s;z-index:2000;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
 #dr.o{transform:none}
 #dr h2{margin:6px 0 4px;font-size:26px}
 #dr h3{margin:16px 0 6px;font-size:18px}
@@ -57,7 +61,7 @@ tr.r{cursor:pointer}tr.r:hover{background:var(--tint)}
 .clist button:hover,.clist button.on{background:var(--tint)}
 .clist .n{margin-left:auto;color:var(--mut);font-size:12px}
 .why{font-size:12px;color:var(--mut);margin-top:2px}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90%}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:2100;max-width:90%}
 #toast.s{opacity:1}
 </style></head><body>
 <header><div class="logo">me<br>too.</div><h1>Organization Network</h1>
@@ -66,6 +70,7 @@ tr.r{cursor:pointer}tr.r:hover{background:var(--tint)}
 <main id="app"></main>
 <aside id="dr" aria-label="Organization profile"></aside>
 <div id="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 const T={G:'GBV prevention',S:'SRHR',L:'LGBTQ+',E:'Economic empowerment',Y:'Youth & girls',J:'Legal & justice',F:'Feminist movements',R:'Research'};
 const RL={D:'Direct service',A:'Advocacy',C:'Capacity building',F:'Funding',R:'Research',N:'Convening/Network',M:'Media'};
@@ -125,7 +130,7 @@ const raw=[
 const D=raw.map(r=>({n:r[0],t:r[1],c:r[2],g:r[3],th:[...r[4]],ro:[...r[5]],note:r[6]||''}));
 const $=s=>document.querySelector(s);
 const fresh=()=>({q:'',type:new Set(),g:new Set(),ro:new Set(),th:new Set(),c:null});
-let f=fresh(),page='search',view='list',lists=new Set(),mapDirect=false;
+let f=fresh(),page='search',view='list',lists=new Set(),mapDirect=false,leaf=null;
 const has=(o,k,v)=>k=='type'?o.t==v:k=='g'?o.g==v:k=='ro'?o.ro.includes(v):o.th.includes(v);
 function ok(o,skip){
  if(f.q){const s=(o.n+' '+o.c+' '+RG[o.g]+' '+o.th.map(x=>T[x]).join(' ')+' '+Object.keys(AL).filter(a=>o.n.includes(a)||o.n==AL[a]).map(a=>a+' '+AL[a]).join(' ')).toLowerCase();
@@ -143,22 +148,32 @@ function collaborators(o){
   return{x,score,why,sharedSol};
  }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,5)}
 const card=o=>`<div class="card" data-open="${idx(o)}"><div><h3>${o.n}<span class="badge">${o.t}</span></h3><div class="mut">${o.c} · ${RG[o.g]}</div><div>${o.th.map(t=>`<span class="chip">${T[t]}</span>`).join('')}</div><div class="mut">${o.ro.map(r=>RL[r]).join(' · ')}</div></div><button class="star" data-star="${idx(o)}" title="Add to list" aria-label="Toggle list">${lists.has(idx(o))?'★':'☆'}</button></div>`;
-function svgMap(orgs,opts={}){
+function killMap(){if(leaf){leaf.remove();leaf=null}}
+function darkMode(){return matchMedia('(prefers-color-scheme:dark)').matches||document.documentElement.dataset.theme==='dark'}
+function mountMap(orgs,opts={}){
+ killMap();
+ const el=$('#mapel');if(!el||typeof L==='undefined')return;
  const m={},svc={};orgs.forEach(o=>{if(!CC[o.c])return;m[o.c]=(m[o.c]||0)+1;if(o.ro.includes('D'))svc[o.c]=(svc[o.c]||0)+1});
- let s=`<svg class="map" viewBox="0 0 720 360" role="img" aria-label="Map of organizations by country">`;
- s+=`<rect width="720" height="360" fill="transparent"/>`;
- for(let x=0;x<=720;x+=60)s+=`<line x1="${x}" y1="0" x2="${x}" y2="360" stroke="currentColor" stroke-opacity=".08"/>`;
- for(let y=0;y<=360;y+=60)s+=`<line x1="0" y1="${y}" x2="720" y2="${y}" stroke="currentColor" stroke-opacity=".08"/>`;
- // rough continent silhouettes (decorative)
- s+=`<path d="M110 70 C140 55 170 80 165 120 C155 160 120 175 95 155 C70 130 80 90 110 70Z" fill="currentColor" fill-opacity=".04"/>`;
- s+=`<path d="M320 55 C380 40 430 70 420 120 C410 170 350 185 310 150 C280 120 290 70 320 55Z" fill="currentColor" fill-opacity=".04"/>`;
- s+=`<path d="M480 140 C540 120 590 150 600 200 C590 250 520 260 480 230 C450 200 455 160 480 140Z" fill="currentColor" fill-opacity=".04"/>`;
- s+=`<path d="M150 200 C190 185 210 230 195 280 C175 320 130 310 120 270 C110 230 125 210 150 200Z" fill="currentColor" fill-opacity=".04"/>`;
- s+=`<path d="M200 250 C260 240 290 280 270 320 C240 350 190 340 175 300 C165 270 180 255 200 250Z" fill="currentColor" fill-opacity=".04"/>`;
- for(const c in m){const [la,lo]=CC[c];const isSvc=opts.direct&&svc[c];s+=`<circle class="dot ${f.c==c?'on':''} ${isSvc?'svc':''}" data-dot="${c}" cx="${(lo+180)*2}" cy="${(90-la)*2}" r="${6+3.5*Math.sqrt(m[c])}"><title>${c}: ${m[c]} org${m[c]>1?'s':''}${svc[c]?` · ${svc[c]} direct service`:''}</title></circle>`}
- return s+'</svg>'}
+ leaf=L.map(el,{scrollWheelZoom:false,worldCopyJump:true});
+ const tiles=darkMode()
+  ?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+  :'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+ L.tileLayer(tiles,{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',maxZoom:8,minZoom:1}).addTo(leaf);
+ const bounds=[];
+ Object.keys(m).forEach(c=>{
+  const [la,lo]=CC[c];const n=m[c];const r=10+6*Math.sqrt(n);
+  const cls='pin'+(f.c===c?' on':'')+(opts.direct&&svc[c]?' svc':'');
+  const icon=L.divIcon({className:'',html:`<div class="${cls}" style="width:${r}px;height:${r}px;margin:${-r/2}px 0 0 ${-r/2}px"></div>`,iconSize:[r,r],iconAnchor:[r/2,r/2]});
+  const mk=L.marker([la,lo],{icon,title:`${c}: ${n} org${n>1?'s':''}${svc[c]?` · ${svc[c]} direct service`:''}`}).addTo(leaf);
+  mk.on('click',()=>{f.c=f.c===c?null:c;mapPage()});
+  bounds.push([la,lo]);
+ });
+ if(f.c&&CC[f.c])leaf.setView(CC[f.c],4);
+ else if(bounds.length)leaf.fitBounds(bounds,{padding:[28,28],maxZoom:4});
+ else leaf.setView([10,10],2);
+ setTimeout(()=>leaf&&leaf.invalidateSize(),50)}
 function tabs(){$('#tabs').innerHTML=[['search','Search'],['map','Map'],['cov','Coverage'],['lists','My Lists ('+lists.size+')']].map(([k,l])=>`<button data-go="${k}" class="${page==k?'on':''}">${l}</button>`).join('')}
-function go(p){page=p;tabs();closeDr();
+function go(p){page=p;tabs();closeDr();killMap();
  $('#note').innerHTML=`Clickable mockup using a sample of ${D.length} organizations from the internal database (about 700 records in total). Regions, solutions, and roles are drawn from the sheet; sample counts are illustrative, not real coverage.`;
  if(p=='search'){$('#app').innerHTML=`<div class="lay"><aside class="fc" id="fc"></aside><section><input type="search" id="q" placeholder="Search by name, acronym, country, or solution" value="${f.q.replace(/"/g,'&quot;')}"><div class="bar"><div class="seg" id="seg"></div><span class="mut" id="cnt"></span></div><div id="chips"></div><div id="res"></div></section></div>`;upd()}
  else if(p=='map')mapPage();
@@ -187,11 +202,12 @@ function mapPage(){
  const shown=f.c?byC[f.c]||[]:pinned;
  const gl=pool.filter(o=>o.c==='Global').length;
  $('#app').innerHTML=`<div class="bar"><div class="seg" id="mapseg"></div><span class="mut">${pinned.length} pinned · ${countries.length} countries${gl?` · ${gl} global not on map`:''}</span>${f.c?`<span class="chip x" data-rm="c|${f.c}">${f.c} ✕</span>`:''}</div>
- <div class="lay maplay"><section>${svgMap(pinned,{direct:mapDirect})}<p class="mut">Click a country dot to filter. ${mapDirect?'Showing direct-service partners only — useful for survivor referral routing.':'Orange dots appear when Direct service filter is on.'} Real map tiles land in the full build.</p>
+ <div class="lay maplay"><section><div id="mapel" role="img" aria-label="Map of organizations by country"></div><p class="mut">Click a marker or country to filter. ${mapDirect?'Showing direct-service partners only — useful for survivor referral routing.':'Switch to Direct service to highlight referral-ready partners.'}</p>
  <h2 style="font-size:20px;margin:8px 0 4px">${f.c?f.c:mapDirect?'Direct service partners':'All organizations'}</h2>
  <div id="mapres">${shown.length?shown.map(card).join(''):'<p class="mut">No organizations in this country for the current layer.</p>'}</div></section>
  <aside class="fc"><h3 style="color:var(--ac);margin:10px 0 6px">Countries</h3><div class="clist">${countries.map(c=>`<button data-dot="${c}" class="${f.c==c?'on':''}"><span>${c}</span><span class="n">${byC[c].length}</span></button>`).join('')}</div></aside></div>`;
- $('#mapseg').innerHTML=`<button data-maplayer="all" class="${!mapDirect?'on':''}">All</button><button data-maplayer="direct" class="${mapDirect?'on':''}">Direct service</button>`}
+ $('#mapseg').innerHTML=`<button data-maplayer="all" class="${!mapDirect?'on':''}">All</button><button data-maplayer="direct" class="${mapDirect?'on':''}">Direct service</button>`;
+ mountMap(pinned,{direct:mapDirect})}
 function cov(){
  const th=Object.entries(T),rg=Object.entries(RG);
  $('#app').innerHTML=`<h2>Coverage gaps</h2><p class="mut">Organizations by region and solution. Orange dashed cells have no organizations in this sample. Click any cell to see its results.</p><div class="wrap"><table class="cov"><tr><th>Region</th>${th.map(([k,l])=>`<th>${l}</th>`).join('')}</tr>${rg.map(([g,gl])=>`<tr><th>${gl}</th>${th.map(([t])=>{const n=D.filter(o=>o.g==g&&o.th.includes(t)).length;return `<td class="c c${Math.min(n,3)}" data-cell="${g}|${t}">${n||'Gap'}</td>`}).join('')}</tr>`).join('')}</table></div>`}
