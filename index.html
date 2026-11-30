@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>me too Organization Network (mockup)</title>
+<style>
+:root{--bg:#fff;--fg:#1F1A33;--mut:#6B6277;--ac:#812E70;--on:#fff;--pk:#E47EC9;--tint:#FBE4F6;--gr:#F5F1F7;--ln:#E4DAE8;--or:#E97132;--cd:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121D;--fg:#F1E9F5;--mut:#B4A8BF;--ac:#E08CCF;--on:#17121D;--tint:#3A2040;--gr:#221A2B;--ln:#3A2D44;--cd:#1E1726;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17121D;--fg:#F1E9F5;--mut:#B4A8BF;--ac:#E08CCF;--on:#17121D;--tint:#3A2040;--gr:#221A2B;--ln:#3A2D44;--cd:#1E1726;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Garamond,"EB Garamond",Georgia,serif;font-weight:500}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 20px;border-bottom:3px solid var(--pk)}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--pk);color:#fff;display:grid;place-items:center;font:700 12px/1 system-ui;text-align:center}
+header h1{margin:0;font-size:25px;flex:1;min-width:210px}
+.tabs button,.seg button{border:0;background:none;padding:8px 14px;font:inherit;color:var(--fg);cursor:pointer;border-radius:20px}
+.tabs button.on,.seg button.on{background:var(--ac);color:var(--on)}
+.seg{display:inline-flex;background:var(--gr);border-radius:22px}
+.note{background:var(--gr);border:1px dashed var(--ln);padding:8px 14px;margin:12px 20px;border-radius:10px;font-size:13px;color:var(--mut)}
+main{padding:0 20px 40px;max-width:1280px;margin:auto}
+.lay{display:grid;grid-template-columns:260px 1fr;gap:20px}
+@media(max-width:800px){.lay{grid-template-columns:1fr}}
+.fc{background:var(--gr);border-radius:12px;padding:6px 14px 12px;align-self:start}
+.fg h3{font-size:17px;margin:12px 0 4px;color:var(--ac)}
+label{display:flex;gap:7px;align-items:center;padding:2px 0;font-size:14px;cursor:pointer}
+label .n{margin-left:auto;color:var(--mut);font-size:12px}
+input[type=search]{width:100%;padding:11px 16px;border:1.5px solid var(--ln);border-radius:24px;background:var(--cd);color:var(--fg);font:inherit}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+.mut{color:var(--mut);font-size:13px}
+.chip{display:inline-block;padding:2px 9px;border-radius:12px;background:var(--tint);font-size:12px;margin:2px 4px 2px 0}
+.chip.x{cursor:pointer;background:var(--ac);color:var(--on)}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;display:flex;gap:10px}
+.card:hover{border-color:var(--pk)}
+.card h3{margin:0;font-size:19px}
+.badge{font:11px system-ui;border:1px solid var(--ac);color:var(--ac);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.star{margin-left:auto;border:0;background:none;font-size:21px;cursor:pointer;color:var(--ac);align-self:flex-start}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln)}
+th{color:var(--ac)}
+tr.r{cursor:pointer}tr.r:hover{background:var(--tint)}
+.map{background:var(--gr);border-radius:12px;width:100%;height:auto;margin-bottom:10px}
+.dot{fill:var(--ac);fill-opacity:.65;stroke:var(--bg);cursor:pointer}.dot.on{fill:var(--or);fill-opacity:.9}
+.cov td.c{text-align:center;cursor:pointer;font-weight:600;border:2px solid var(--bg)}
+.c0{color:var(--or);border:2px dashed var(--or)!important}
+.c1{background:var(--tint)}.c2{background:rgba(228,126,201,.5)}.c3{background:rgba(228,126,201,.9);color:#1F1A33}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cd);border-left:3px solid var(--pk);padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 20px;overflow:auto;transform:translateX(105%);transition:transform .2s;z-index:20;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
+#dr.o{transform:none}
+#dr h2{margin:6px 0 4px;font-size:26px}
+.btn{border:1.5px solid var(--ac);background:var(--ac);color:var(--on);padding:8px 14px;border-radius:20px;cursor:pointer;font:inherit;margin:8px 8px 0 0}
+.btn.g{background:none;color:var(--ac)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90%}
+#toast.s{opacity:1}
+</style></head><body>
+<header><div class="logo">me<br>too.</div><h1>Organization Network</h1>
+<nav class="tabs" id="tabs"></nav></header>
+<div class="note" id="note"></div>
+<main id="app"></main>
+<aside id="dr" aria-label="Organization profile"></aside>
+<div id="toast"></div>
+<script>
+const T={G:'GBV prevention',S:'SRHR',L:'LGBTQ+',E:'Economic empowerment',Y:'Youth & girls',J:'Legal & justice',F:'Feminist movements',R:'Research'};
+const RL={D:'Direct service',A:'Advocacy',C:'Capacity building',F:'Funding',R:'Research',N:'Convening/Network',M:'Media'};
+const RG={AF:'Africa',AS:'Asia',OC:'Oceania',EU:'Europe',LA:'Latin America & Caribbean',NA:'North America',GL:'Global'};
+const TY=['Grassroots','NGO','Funder','Academic','Network'];
+const CC={Nepal:[28,84],'United Kingdom':[54,-2],Nigeria:[9,8],Ghana:[8,-1],Singapore:[1.4,103.8],Malaysia:[4,102],Brazil:[-10,-52],Argentina:[-34,-64],Australia:[-25,134],Nicaragua:[12.9,-85],Canada:[56,-106],Bangladesh:[24,90],India:[21,78],'United States':[39,-98],'South Africa':[-29,24],Kenya:[0,38],Fiji:[-17.7,178],Samoa:[-13.8,-172],Pakistan:[30,70],Uganda:[1,32],Rwanda:[-2,30],Indonesia:[-2,118],Ecuador:[-1.8,-78],'Papua New Guinea':[-6,145],Mexico:[23,-102],Bolivia:[-17,-65],Guinea:[10,-11],Thailand:[15,101],Lebanon:[33.9,35.9],'Asia-Pacific':[10,120]};
+const AL={AWID:'Association for Women’s Rights in Development',IPPF:'International Planned Parenthood Federation',FARUG:'Freedom and Roam Uganda'};
+const raw=[
+['Aawaaj','Grassroots','Nepal','AS','GSY','DAC'],
+['Abortion Support Network','NGO','United Kingdom','EU','S','DFA'],
+['ActionAid Nigeria','NGO','Nigeria','AF','GE','DAC'],
+['African Women’s Development Fund','Funder','Ghana','AF','F','FC'],
+['AWID','Network','Global','GL','FR','ARN'],
+['AWARE','NGO','Singapore','AS','GJ','DAR'],
+['ARROW','NGO','Malaysia','AS','SR','RAC'],
+['Asia Pacific Trans Network','Network','Asia-Pacific','AS','LF','NA'],
+['Alana Foundation','Funder','Brazil','LA','Y','FA'],
+['AMUMRA','Grassroots','Argentina','LA','JF','AD'],
+['Anrows','Academic','Australia','OC','GR','RFA'],
+['Asociación Puntos de Encuentro','NGO','Nicaragua','LA','GF','MAC'],
+['Battered Women’s Support Services','NGO','Canada','NA','GJ','DA'],
+['Bonhishikha','Grassroots','Bangladesh','AS','GY','ACN'],
+['Breakthrough','NGO','India','AS','GY','ACN'],
+['Callisto','NGO','United States','NA','GJ','D'],
+['Callas Foundation','Funder','South Africa','AF','GJ','DAC'],
+['CARE Kenya','NGO','Kenya','AF','GSE','DC'],
+['Centre for Human Rights, University of Pretoria','Academic','South Africa','AF','JR','RAC'],
+['Central Australian Women’s Legal Service','Grassroots','Australia','OC','JG','DA'],
+['Chayn','NGO','United Kingdom','EU','G','D'],
+['Cagimaiwai Women’s Club','Grassroots','Fiji','OC','E','DC'],
+['Brown Girl Woke','Grassroots','Samoa','OC','YG','AD'],
+['Children’s Investment Fund Foundation','Funder','United Kingdom','EU','YS','F'],
+['Co-impact','Funder','Global','GL','FE','FCN'],
+['DIVA for Equality','Grassroots','Fiji','OC','LF','A'],
+['Digital Rights Foundation','NGO','Pakistan','AS','GJ','AC'],
+['Freedom and Roam Uganda (FARUG)','Grassroots','Uganda','AF','L','AD'],
+['FreeFrom','NGO','United States','NA','EG','DA'],
+['Fund for Global Human Rights','Funder','Global','GL','JF','FC'],
+['Girls Not Brides','Network','Global','GL','YG','NA'],
+['Global Fund for Women','Funder','Global','GL','F','FA'],
+['Global Women’s Institute','Academic','United States','NA','GR','R'],
+['Hamro Palo','Grassroots','Nepal','AS','YS','DAC'],
+['Health Development Initiative (HDI)','Grassroots','Rwanda','AF','SGJ','DAC'],
+['Hetrick-Martin Institute','NGO','United States','NA','LY','DAC'],
+['Human Rights Awareness and Promotion Forum (HRAPF)','NGO','Uganda','AF','LJ','DAR'],
+['International Planned Parenthood Federation','Network','Global','GL','S','N','About 10 spreadsheet rows (regional offices and member associations) would merge into this one parent record.'],
+['Indonesian Planned Parenthood Association','NGO','Indonesia','AS','SL','DAC'],
+['Hakhu Amazon Foundation','Grassroots','Ecuador','LA','EF','DAC'],
+['Hagen Market Women’s Vendors Association','Grassroots','Papua New Guinea','OC','E','AC'],
+['Healing to Action','NGO','United States','NA','GJ','AC'],
+['Centro para los Derechos de la Mujer Naaxwiin','Grassroots','Mexico','LA','GJS','DAC'],
+['Católicas por el Derecho a Decidir Bolivia','Grassroots','Bolivia','LA','S','ACR'],
+['Club des Jeunes Filles Leader de Guinée','Grassroots','Guinea','AF','GY','DC'],
+['Black Women in Motion','Grassroots','Canada','NA','GE','DAC'],
+['Chulalongkorn University','Academic','Thailand','AS','GR','RC'],
+['Himaya Daeem Aataa','Grassroots','Lebanon','AS','YG','DRC']];
+const D=raw.map(r=>({n:r[0],t:r[1],c:r[2],g:r[3],th:[...r[4]],ro:[...r[5]],note:r[6]||''}));
+const $=s=>document.querySelector(s);
+const fresh=()=>({q:'',type:new Set(),g:new Set(),ro:new Set(),th:new Set(),c:null});
+let f=fresh(),page='search',view='list',lists=new Set();
+const has=(o,k,v)=>k=='type'?o.t==v:k=='g'?o.g==v:k=='ro'?o.ro.includes(v):o.th.includes(v);
+function ok(o,skip){
+ if(f.q){const s=(o.n+' '+o.c+' '+RG[o.g]+' '+o.th.map(x=>T[x]).join(' ')+' '+Object.keys(AL).filter(a=>o.n.includes(a)||o.n==AL[a]).map(a=>a+' '+AL[a]).join(' ')).toLowerCase();
+  if(!f.q.toLowerCase().split(/\s+/).every(w=>s.includes(w)))return false}
+ for(const k of ['type','g','ro','th'])if(k!==skip&&f[k].size&&![...f[k]].some(v=>has(o,k,v)))return false;
+ return !(f.c&&o.c!==f.c)}
+const idx=o=>D.indexOf(o);
+const card=o=>`<div class="card" data-open="${idx(o)}"><div><h3>${o.n}<span class="badge">${o.t}</span></h3><div class="mut">${o.c} · ${RG[o.g]}</div><div>${o.th.map(t=>`<span class="chip">${T[t]}</span>`).join('')}</div><div class="mut">${o.ro.map(r=>RL[r]).join(' · ')}</div></div><button class="star" data-star="${idx(o)}" title="Add to list" aria-label="Toggle list">${lists.has(idx(o))?'★':'☆'}</button></div>`;
+function tabs(){$('#tabs').innerHTML=[['search','Search'],['cov','Coverage'],['lists','My Lists ('+lists.size+')']].map(([k,l])=>`<button data-go="${k}" class="${page==k?'on':''}">${l}</button>`).join('')}
+function go(p){page=p;tabs();closeDr();
+ $('#note').innerHTML=`Clickable mockup using a sample of ${D.length} organizations from the internal database (about 700 records in total). Regions, themes, and roles are drawn from the sheet; sample counts are illustrative, not real coverage.`;
+ if(p=='search'){$('#app').innerHTML=`<div class="lay"><aside class="fc" id="fc"></aside><section><input type="search" id="q" placeholder="Search by name, acronym, country, or theme" value="${f.q.replace(/"/g,'&quot;')}"><div class="bar"><div class="seg" id="seg"></div><span class="mut" id="cnt"></span></div><div id="chips"></div><div id="res"></div></section></div>`;upd()}
+ else if(p=='cov')cov();else lst()}
+function upd(){
+ const R=D.filter(o=>ok(o));
+ const G=[['type','Organization type',TY.map(x=>[x,x])],['g','Region',Object.entries(RG)],['ro','Role',Object.entries(RL).filter(e=>e[0]!='M')],['th','Theme',Object.entries(T)]];
+ $('#fc').innerHTML=G.map(([k,t,op])=>`<div class="fg"><h3>${t}</h3>${op.map(([v,l])=>`<label><input type="checkbox" data-k="${k}" data-v="${v}" ${f[k].has(v)?'checked':''}>${l}<span class="n">${D.filter(o=>ok(o,k)&&has(o,k,v)).length}</span></label>`).join('')}</div>`).join('')+'<div style="margin-top:12px"><button class="btn g" data-clear>Clear all</button></div>';
+ $('#seg').innerHTML=['list','map','table'].map(v=>`<button data-view="${v}" class="${view==v?'on':''}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('');
+ $('#cnt').textContent=R.length+' of '+D.length+' organizations';
+ const ch=[];for(const k of ['type','g','ro','th'])f[k].forEach(v=>ch.push([k,v,k=='g'?RG[v]:k=='ro'?RL[v]:k=='th'?T[v]:v]));
+ if(f.c)ch.push(['c',f.c,f.c]);
+ $('#chips').innerHTML=ch.map(([k,v,l])=>`<span class="chip x" data-rm="${k}|${v}">${l} ✕</span>`).join('');
+ let h='';
+ if(!R.length)h='<p class="mut">No results. Try removing a filter or searching a shorter word.</p>';
+ else if(view=='list')h=R.map(card).join('');
+ else if(view=='table')h=`<div class="wrap"><table><tr><th>Name</th><th>Type</th><th>Country</th><th>Roles</th><th>Themes</th></tr>${R.map(o=>`<tr class="r" data-open="${idx(o)}"><td>${o.n}</td><td>${o.t}</td><td>${o.c}</td><td>${o.ro.map(r=>RL[r]).join(', ')}</td><td>${o.th.map(t=>T[t]).join(', ')}</td></tr>`).join('')}</table></div>`;
+ else{const m={};R.forEach(o=>{if(CC[o.c])m[o.c]=(m[o.c]||0)+1});
+  let s='<svg class="map" viewBox="0 0 720 360" role="img" aria-label="Map of organizations by country">';
+  for(let x=0;x<=720;x+=60)s+=`<line x1="${x}" y1="0" x2="${x}" y2="360" stroke="currentColor" stroke-opacity=".1"/>`;
+  for(let y=0;y<=360;y+=60)s+=`<line x1="0" y1="${y}" x2="720" y2="${y}" stroke="currentColor" stroke-opacity=".1"/>`;
+  for(const c in m){const [la,lo]=CC[c];s+=`<circle class="dot ${f.c==c?'on':''}" data-dot="${c}" cx="${(lo+180)*2}" cy="${(90-la)*2}" r="${5+3*Math.sqrt(m[c])}"><title>${c}: ${m[c]}</title></circle>`}
+  const gl=R.filter(o=>o.c=='Global').length;
+  h=s+'</svg><p class="mut">Click a dot to filter by country. Schematic dot map for the mockup; the build adds real map tiles. '+(gl?gl+' global organizations are not pinned.':'')+'</p>'+R.map(card).join('')}
+ $('#res').innerHTML=h}
+function cov(){
+ const th=Object.entries(T),rg=Object.entries(RG);
+ $('#app').innerHTML=`<h2>Coverage gaps</h2><p class="mut">Organizations by region and theme. Orange dashed cells have no organizations in this sample. Click any cell to see its results.</p><div class="wrap"><table class="cov"><tr><th>Region</th>${th.map(([k,l])=>`<th>${l}</th>`).join('')}</tr>${rg.map(([g,gl])=>`<tr><th>${gl}</th>${th.map(([t])=>{const n=D.filter(o=>o.g==g&&o.th.includes(t)).length;return `<td class="c c${Math.min(n,3)}" data-cell="${g}|${t}">${n||'Gap'}</td>`}).join('')}</tr>`).join('')}</table></div>`}
+function lst(){
+ const L=[...lists].map(i=>D[i]);
+ $('#app').innerHTML=`<h2>My Lists</h2>`+(L.length?`<p class="mut">${L.length} saved. Export to CSV and shared lists are part of the full build.</p>`+L.map(card).join(''):'<p class="mut">Nothing saved yet. Use the ☆ on any organization in Search.</p>')}
+function open(i){const o=D[i];
+ $('#dr').innerHTML=`<button class="btn g" data-close>Close ✕</button><h2>${o.n}</h2><div><span class="badge" style="margin:0">${o.t}</span> <span class="mut">${o.c} · ${RG[o.g]}</span></div><h3>Themes</h3>${o.th.map(t=>`<span class="chip">${T[t]}</span>`).join('')}<h3>Roles</h3>${o.ro.map(r=>`<span class="chip">${RL[r]}</span>`).join('')}${o.note?`<h3>Data note</h3><p>${o.note}</p>`:''}<h3>Source</h3><p class="mut">me too internal organizations database. Website, description, and last-verified date are fields the full build adds.</p><button class="btn" data-star="${i}">${lists.has(i)?'Remove from list':'Add to list'}</button><button class="btn g" data-req>Request update</button>`;
+ $('#dr').classList.add('o')}
+function closeDr(){$('#dr').classList.remove('o')}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),2400)}
+document.addEventListener('click',e=>{
+ const q=s=>e.target.closest(s);let t;
+ if(t=q('[data-star]')){e.stopPropagation();const i=+t.dataset.star;lists.has(i)?lists.delete(i):lists.add(i);tabs();
+  if($('#dr').classList.contains('o'))open(i);page=='search'?upd():page=='lists'?lst():0;return}
+ if(t=q('[data-open]'))return open(+t.dataset.open);
+ if(q('[data-close]'))return closeDr();
+ if(q('[data-req]'))return toast('Update request sent to the database owner (mockup)');
+ if(t=q('[data-go]'))return go(t.dataset.go);
+ if(t=q('[data-view]')){view=t.dataset.view;return upd()}
+ if(t=q('[data-rm]')){const [k,v]=t.dataset.rm.split('|');k=='c'?f.c=null:f[k].delete(v);return upd()}
+ if(t=q('[data-dot]')){f.c=f.c==t.dataset.dot?null:t.dataset.dot;return upd()}
+ if(q('[data-clear]')){f=fresh();return go('search')}
+ if(t=q('[data-cell]')){const [g,th]=t.dataset.cell.split('|');f=fresh();f.g.add(g);f.th.add(th);view='list';return go('search')}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k){t.checked?f[t.dataset.k].add(t.dataset.v):f[t.dataset.k].delete(t.dataset.v);upd()}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){f.q=e.target.value;upd()}});
+go('search');
+</script></body></html>
