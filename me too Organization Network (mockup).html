@@ -45,8 +45,6 @@ th{color:var(--ac)}
 tr.r{cursor:pointer}tr.r:hover{background:var(--tint)}
 #mapel{background:var(--gr);border-radius:12px;width:100%;height:min(420px,55vh);margin-bottom:10px;z-index:1;overflow:hidden}
 .leaflet-container{font:inherit;background:var(--gr)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #mapel .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}}
-:root[data-theme="dark"] #mapel .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
 .pin{background:var(--ac);border:2px solid var(--bg);border-radius:50%;opacity:.85;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .pin.on{background:var(--or);opacity:1}
 .pin.svc{background:var(--or)}
@@ -156,7 +154,11 @@ function mountMap(orgs,opts={}){
  const el=$('#mapel');if(!el||typeof L==='undefined')return;
  const m={},svc={};orgs.forEach(o=>{if(!CC[o.c])return;m[o.c]=(m[o.c]||0)+1;if(o.ro.includes('D'))svc[o.c]=(svc[o.c]||0)+1});
  leaf=L.map(el,{scrollWheelZoom:false,worldCopyJump:true});
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:8,minZoom:1}).addTo(leaf);
+ const dark=matchMedia('(prefers-color-scheme:dark)').matches||document.documentElement.dataset.theme==='dark';
+ const tiles=dark
+  ?'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+  :'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+ L.tileLayer(tiles,{attribution:'Tiles &copy; Esri',maxZoom:8,minZoom:1}).addTo(leaf);
  const bounds=[];
  Object.keys(m).forEach(c=>{
   const [la,lo]=CC[c];const n=m[c];const r=10+6*Math.sqrt(n);
