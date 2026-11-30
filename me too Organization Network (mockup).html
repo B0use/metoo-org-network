@@ -151,7 +151,6 @@ function collaborators(o){
  }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,5)}
 const card=o=>`<div class="card" data-open="${idx(o)}"><div><h3>${o.n}<span class="badge">${o.t}</span></h3><div class="mut">${o.c} · ${RG[o.g]}</div><div>${o.th.map(t=>`<span class="chip">${T[t]}</span>`).join('')}</div><div class="mut">${o.ro.map(r=>RL[r]).join(' · ')}</div></div><button class="star" data-star="${idx(o)}" title="Add to list" aria-label="Toggle list">${lists.has(idx(o))?'★':'☆'}</button></div>`;
 function killMap(){if(leaf){leaf.remove();leaf=null}}
-function darkMode(){return matchMedia('(prefers-color-scheme:dark)').matches||document.documentElement.dataset.theme==='dark'}
 function mountMap(orgs,opts={}){
  killMap();
  const el=$('#mapel');if(!el||typeof L==='undefined')return;
