@@ -43,8 +43,8 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln)}
 th{color:var(--ac)}
 tr.r{cursor:pointer}tr.r:hover{background:var(--tint)}
-#mapel{background:var(--gr);border-radius:12px;width:100%;height:min(420px,55vh);margin-bottom:10px;z-index:1;overflow:hidden}
-.leaflet-container{font:inherit;background:var(--gr)}
+#mapel{background:#d4d4d4;border-radius:12px;width:100%;height:420px;margin-bottom:10px;z-index:1;overflow:hidden}
+.leaflet-container{font:inherit;background:#d4d4d4;width:100%;height:100%}
 .pin{background:var(--ac);border:2px solid var(--bg);border-radius:50%;opacity:.85;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .pin.on{background:var(--or);opacity:1}
 .pin.svc{background:var(--or)}
@@ -149,25 +149,31 @@ function collaborators(o){
  }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,5)}
 const card=o=>`<div class="card" data-open="${idx(o)}"><div><h3>${o.n}<span class="badge">${o.t}</span></h3><div class="mut">${o.c} · ${RG[o.g]}</div><div>${o.th.map(t=>`<span class="chip">${T[t]}</span>`).join('')}</div><div class="mut">${o.ro.map(r=>RL[r]).join(' · ')}</div></div><button class="star" data-star="${idx(o)}" title="Add to list" aria-label="Toggle list">${lists.has(idx(o))?'★':'☆'}</button></div>`;
 function killMap(){if(leaf){leaf.remove();leaf=null}}
+function resizeMap(){if(!leaf)return;leaf.invalidateSize(true)}
 function mountMap(orgs,opts={}){
  killMap();
  const el=$('#mapel');if(!el||typeof L==='undefined')return;
  const m={},svc={};orgs.forEach(o=>{if(!CC[o.c])return;m[o.c]=(m[o.c]||0)+1;if(o.ro.includes('D'))svc[o.c]=(svc[o.c]||0)+1});
- leaf=L.map(el,{scrollWheelZoom:false,worldCopyJump:true});
- L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:8,minZoom:1}).addTo(leaf);
+ leaf=L.map(el,{scrollWheelZoom:false,worldCopyJump:true,preferCanvas:false});
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:8,minZoom:1,noWrap:false}).addTo(leaf);
  const bounds=[];
  Object.keys(m).forEach(c=>{
-  const [la,lo]=CC[c];const n=m[c];const r=10+6*Math.sqrt(n);
+  const [la,lo]=CC[c];const n=m[c];const r=Math.max(12,10+5*Math.sqrt(n));
   const cls='pin'+(f.c===c?' on':'')+(opts.direct&&svc[c]?' svc':'');
-  const icon=L.divIcon({className:'',html:`<div class="${cls}" style="width:${r}px;height:${r}px;margin:${-r/2}px 0 0 ${-r/2}px"></div>`,iconSize:[r,r],iconAnchor:[r/2,r/2]});
+  const icon=L.divIcon({className:'',html:`<div class="${cls}" style="width:${r}px;height:${r}px"></div>`,iconSize:[r,r],iconAnchor:[r/2,r/2]});
   const mk=L.marker([la,lo],{icon,title:`${c}: ${n} org${n>1?'s':''}${svc[c]?` · ${svc[c]} direct service`:''}`}).addTo(leaf);
   mk.on('click',()=>{f.c=f.c===c?null:c;mapPage()});
   bounds.push([la,lo]);
  });
- if(f.c&&CC[f.c])leaf.setView(CC[f.c],4);
- else if(bounds.length)leaf.fitBounds(bounds,{padding:[28,28],maxZoom:4});
- else leaf.setView([10,10],2);
- setTimeout(()=>leaf&&leaf.invalidateSize(),50)}
+ const frame=()=>{
+  if(!leaf)return;
+  resizeMap();
+  if(f.c&&CC[f.c])leaf.setView(CC[f.c],4,{animate:false});
+  else if(bounds.length)leaf.fitBounds(bounds,{padding:[36,36],maxZoom:3,animate:false});
+  else leaf.setView([20,10],2,{animate:false});
+  resizeMap()};
+ requestAnimationFrame(()=>{frame();setTimeout(frame,50);setTimeout(frame,200);setTimeout(frame,500)})}
+window.addEventListener('resize',resizeMap);
 function tabs(){$('#tabs').innerHTML=[['search','Search'],['map','Map'],['cov','Coverage'],['lists','My Lists ('+lists.size+')']].map(([k,l])=>`<button data-go="${k}" class="${page==k?'on':''}">${l}</button>`).join('')}
 function go(p){page=p;tabs();closeDr();killMap();
  $('#note').innerHTML=`Clickable mockup using a sample of ${D.length} organizations from the internal database (about 700 records in total). Regions, solutions, and roles are drawn from the sheet; sample counts are illustrative, not real coverage.`;
